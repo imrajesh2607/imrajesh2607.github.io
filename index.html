@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajesh Kulkarni — Data Engineer</title>
+<meta name="description" content="Rajesh Kulkarni — Data Engineer specializing in migrating legacy ETL into modern Lakehouse architectures on Microsoft Fabric, Azure Databricks &amp; Azure Synapse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2312151A'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='700' fill='%23E7B94C' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151A;
+    --surface:#1A1F26;
+    --surface-2:#20262E;
+    --border:#2A313B;
+    --text:#E7E9EC;
+    --text-muted:#9AA3AD;
+    --bronze:#C08552;
+    --bronze-soft:rgba(192,133,82,.14);
+    --silver:#9DB4C7;
+    --silver-soft:rgba(157,180,199,.14);
+    --gold:#E7B94C;
+    --gold-soft:rgba(231,185,76,.14);
+    --maxw:1120px;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--gold-soft); color:var(--gold); }
+
+  a{ color:inherit; }
+  h1,h2,h3{ font-family:var(--serif); text-wrap:balance; margin:0; }
+  p{ margin:0; }
+  ul{ margin:0; padding:0; list-style:none; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(18,21,26,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--mono); font-weight:600; font-size:.95rem;
+    letter-spacing:.02em; color:var(--text);
+  }
+  .brand span{ color:var(--gold); }
+  nav.links{ display:flex; gap:28px; }
+  nav.links a{
+    font-family:var(--mono); font-size:.8rem; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--text-muted); text-decoration:none;
+    transition:color .2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{ color:var(--gold); }
+
+  .burger{
+    display:none; background:none; border:1px solid var(--border); border-radius:2px;
+    width:38px; height:38px; color:var(--text); cursor:pointer;
+    align-items:center; justify-content:center;
+  }
+  .burger:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+
+  #mobileMenu{
+    display:none; position:fixed; inset:0; z-index:99;
+    background:var(--bg); padding:100px 24px 24px;
+  }
+  #mobileMenu.open{ display:block; }
+  #mobileMenu a{
+    display:block; font-family:var(--mono); font-size:1.1rem; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--text); text-decoration:none; padding:16px 0;
+    border-bottom:1px solid var(--border);
+  }
+
+  /* ---------- Pipeline progress line ---------- */
+  #pipeline{
+    position:fixed; left:14px; top:0; bottom:0; width:2px; z-index:5;
+    background:var(--border);
+  }
+  #pipeline-fill{
+    position:absolute; top:0; left:0; width:100%; height:0%;
+    background:linear-gradient(180deg, var(--bronze), var(--silver) 50%, var(--gold));
+  }
+  @media (max-width:880px){ #pipeline{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:168px 0 96px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:.78rem; text-transform:uppercase;
+    letter-spacing:.14em; color:var(--silver); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.6vw, 4.2rem); font-weight:700; line-height:1.05;
+    margin-bottom:14px;
+  }
+  .hero .role{
+    font-family:var(--mono); font-size:clamp(.95rem,1.6vw,1.15rem); color:var(--text-muted);
+    margin-bottom:22px;
+  }
+  .hero .role b{ color:var(--gold); font-weight:600; }
+  .hero p.lede{
+    font-size:1.05rem; color:var(--text); max-width:56ch; margin-bottom:28px;
+  }
+  .contact-row{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+  .contact-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:.82rem; color:var(--text-muted);
+    border:1px solid var(--border); border-radius:2px; padding:7px 12px;
+    text-decoration:none; transition:border-color .2s ease, color .2s ease;
+  }
+  .contact-chip:hover{ border-color:var(--silver); color:var(--silver); }
+  .contact-chip svg{ width:14px; height:14px; flex:none; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:.85rem; text-transform:uppercase; letter-spacing:.06em;
+    padding:12px 22px; border-radius:2px; text-decoration:none; display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--gold); color:#1B1200; font-weight:600; }
+  .btn-ghost{ border:1px solid var(--border); color:var(--text); }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary:hover{ box-shadow:0 8px 24px -6px rgba(231,185,76,.45); }
+  .placeholder-note{ font-family:var(--mono); font-size:.72rem; color:var(--text-muted); margin-top:8px; }
+
+  /* Terminal */
+  .terminal{
+    background:var(--surface); border:1px solid var(--border); border-radius:6px;
+    overflow:hidden; box-shadow:0 24px 60px -24px rgba(0,0,0,.6);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    background:var(--surface-2); border-bottom:1px solid var(--border);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#E5695B; } .dot.y{ background:#E7B94C; } .dot.g{ background:#61C454; }
+  .terminal-title{ font-family:var(--mono); font-size:.75rem; color:var(--text-muted); margin-left:8px; }
+  .terminal-body{
+    font-family:var(--mono); font-size:.82rem; line-height:1.85; padding:20px;
+    color:var(--text); min-height:280px; white-space:pre-wrap;
+  }
+  .terminal-body .prompt{ color:var(--gold); }
+  .terminal-body .muted{ color:var(--text-muted); }
+  .terminal-body .val-silver{ color:var(--silver); }
+  .caret{ display:inline-block; width:8px; height:1em; background:var(--gold); vertical-align:text-bottom; animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--border); }
+  .section-head{ margin-bottom:44px; max-width:64ch; }
+  .kicker{
+    font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.14em;
+    color:var(--text-muted); display:block; margin-bottom:12px;
+  }
+  h2.title{ font-size:clamp(1.8rem,3.4vw,2.5rem); font-weight:600; }
+  .section-sub{ color:var(--text-muted); margin-top:12px; font-size:1rem; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Stats ---------- */
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden;
+  }
+  .stat{ background:var(--surface); padding:28px 22px; }
+  .stat .num{
+    font-family:var(--mono); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem);
+    color:var(--gold); font-variant-numeric:tabular-nums; display:block;
+  }
+  .stat .label{ color:var(--text-muted); font-size:.85rem; margin-top:6px; display:block; }
+  @media (max-width:880px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- Expertise tiers ---------- */
+  .tiers{ display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .tier{ background:var(--surface); padding:32px; display:grid; grid-template-columns:200px 1fr; gap:28px; }
+  @media (max-width:720px){ .tier{ grid-template-columns:1fr; gap:14px; } }
+  .tier-tag{
+    font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.1em;
+    display:inline-flex; align-self:start; align-items:center; gap:8px; padding:6px 0;
+  }
+  .tier-tag .swatch{ width:8px; height:8px; border-radius:1px; }
+  .tier.bronze .tier-tag{ color:var(--bronze); }
+  .tier.bronze .swatch{ background:var(--bronze); }
+  .tier.silver .tier-tag{ color:var(--silver); }
+  .tier.silver .swatch{ background:var(--silver); }
+  .tier.gold .tier-tag{ color:var(--gold); }
+  .tier.gold .swatch{ background:var(--gold); }
+  .tier h3{ font-size:1.3rem; margin-bottom:8px; }
+  .tier p.desc{ color:var(--text-muted); margin-bottom:16px; max-width:60ch; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:var(--mono); font-size:.78rem; padding:6px 11px; border-radius:2px;
+    border:1px solid var(--border); color:var(--text);
+  }
+  .tier.bronze .chip{ background:var(--bronze-soft); border-color:rgba(192,133,82,.3); }
+  .tier.silver .chip{ background:var(--silver-soft); border-color:rgba(157,180,199,.3); }
+  .tier.gold .chip{ background:var(--gold-soft); border-color:rgba(231,185,76,.3); }
+
+  /* ---------- Experience ---------- */
+  .job-head{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:40px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .job-title{ font-size:1.2rem; font-weight:600; font-family:var(--serif); }
+  .job-meta{ font-family:var(--mono); font-size:.85rem; color:var(--text-muted); }
+
+  .project{ margin-bottom:48px; }
+  .project:last-child{ margin-bottom:0; }
+  .project-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+  .project-id{ font-family:var(--mono); color:var(--gold); font-size:.85rem; }
+  .project h3{ font-size:1.25rem; }
+
+  .bullet{ display:grid; grid-template-columns:130px 1fr; gap:20px; padding:16px 0; border-top:1px solid var(--border); }
+  .bullet:first-of-type{ border-top:none; }
+  @media (max-width:720px){ .bullet{ grid-template-columns:1fr; gap:6px; } }
+  .tag{
+    font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.08em;
+    align-self:start; padding:4px 8px; border-radius:2px; white-space:nowrap; justify-self:start;
+  }
+  .tag.migration{ color:var(--bronze); background:var(--bronze-soft); }
+  .tag.engineering{ color:var(--silver); background:var(--silver-soft); }
+  .tag.delivery{ color:var(--gold); background:var(--gold-soft); }
+  .bullet .body b{ color:var(--text); }
+  .bullet .body{ color:var(--text-muted); }
+  .bullet .body strong.mono{ font-family:var(--mono); font-size:.92em; color:var(--text); }
+
+  /* ---------- Certifications ---------- */
+  .certs-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  @media (max-width:720px){ .certs-grid{ grid-template-columns:1fr; } }
+  .cert{ background:var(--surface); padding:26px; display:flex; gap:16px; align-items:flex-start; }
+  .cert svg{ flex:none; width:34px; height:34px; }
+  .cert .name{ font-weight:600; margin-bottom:4px; }
+  .cert .issuer{ color:var(--text-muted); font-size:.88rem; font-family:var(--mono); }
+
+  /* ---------- Recognition / education ---------- */
+  .split-two{ display:grid; grid-template-columns:1.3fr .7fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  @media (max-width:820px){ .split-two{ grid-template-columns:1fr; } }
+  .panel{ background:var(--surface); padding:34px; }
+  .panel .kicker{ margin-bottom:14px; }
+  .award-line{ font-family:var(--serif); font-size:1.3rem; line-height:1.35; margin-bottom:10px; }
+  .edu-degree{ font-weight:600; margin-bottom:4px; }
+  .edu-school{ color:var(--text-muted); margin-bottom:14px; }
+  .edu-meta{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:.85rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:14px; }
+  .edu-meta .cgpa{ color:var(--gold); }
+
+  /* ---------- Footer ---------- */
+  footer{ padding:64px 0 48px; }
+  .footer-grid{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:28px; align-items:flex-end; }
+  .footer-cta h2{ font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:14px; }
+  .footer-links{ display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  @media (max-width:600px){ .footer-links{ align-items:flex-start; } .footer-grid{ flex-direction:column; align-items:flex-start; } }
+  .footer-links a{ font-family:var(--mono); font-size:.9rem; text-decoration:none; color:var(--text-muted); }
+  .footer-links a:hover{ color:var(--gold); }
+  .fine-print{ margin-top:56px; padding-top:24px; border-top:1px solid var(--border); font-family:var(--mono); font-size:.75rem; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  @media (max-width:880px){
+    .hero{ grid-template-columns:1fr; padding-top:132px; }
+    nav.links{ display:none; }
+    .burger{ display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<div id="pipeline"><div id="pipeline-fill"></div></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">&lt;RK<span>/</span>&gt;</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#experience">Experience</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Data Engineer &middot; Microsoft Azure</span>
+      <h1>Rajesh Kulkarni</h1>
+      <p class="role">Modernizing legacy ETL into cloud-native Lakehouses &mdash; <b>Microsoft Fabric</b>, <b>Azure Databricks</b> &amp; <b>Azure Synapse</b>.</p>
+      <p class="lede">3.5+ years designing and shipping enterprise-scale data platforms on Azure, with a specialty in migrating Informatica and Teradata ETL estates into modern Lakehouse architectures &mdash; and the deployment engineering to ship them reliably.</p>
+
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:rajesh.kulkarni2607@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          rajesh.kulkarni2607@gmail.com
+        </a>
+        <a class="contact-chip" href="tel:+919307820454">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          +91 93078 20454
+        </a>
+        <span class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Pune, Maharashtra
+        </span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:rajesh.kulkarni2607@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rajesh-kulkarni2607" id="linkedinBtn" title="LinkedIn URL">LinkedIn &#8594;</a>
+      </div>
+    </div>
+
+    <div class="terminal reveal" id="terminalBlock">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">rajesh@pipeline &mdash; zsh</span>
+      </div>
+      <div class="terminal-body" id="terminalText"></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Summary</span>
+        <h2 class="title">Legacy systems in, production Lakehouses out.</h2>
+        <p class="section-sub">Data Engineer with 3.5+ years modernizing cloud data platforms on Microsoft Azure, specializing in migrating legacy Informatica and Teradata ETL into Lakehouse architectures on Microsoft Fabric and Azure Databricks, with Synapse and DevOps driving orchestration and release automation. 4&times; certified across Fabric, Databricks, and Azure DevOps.</p>
+      </div>
+      <div class="stats-grid reveal" id="statsGrid">
+        <div class="stat"><span class="num" data-target="85">0%</span><span class="label">Faster pipeline execution</span></div>
+        <div class="stat"><span class="num" data-target="70">0%</span><span class="label">Faster deployments</span></div>
+        <div class="stat"><span class="num" data-target="40">0%</span><span class="label">Less manual deployment effort</span></div>
+        <div class="stat"><span class="num" data-target="100">0%</span><span class="label">On-time production releases</span></div>
+        <div class="stat"><span class="num" data-target="30">0%</span><span class="label">Better data accuracy</span></div>
+        <div class="stat"><span class="num" data-target="25">0%</span><span class="label">Less operational overhead</span></div>
+        <div class="stat"><span class="num" data-target="20">0%</span><span class="label">Faster data processing</span></div>
+        <div class="stat"><span class="num" data-target="5" data-suffix="" data-prefix="&minus;">0</span><span class="label">Fewer failed deployments / cycle</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Expertise</span>
+        <h2 class="title">Skills, organized the way the data actually flows.</h2>
+        <p class="section-sub">Bronze, Silver, Gold &mdash; the same medallion tiering used to structure a Lakehouse, applied here to structure a skill set: raw legacy systems, the engineering that refines them, and the delivery layer that ships them.</p>
+      </div>
+
+      <div class="tiers reveal">
+        <div class="tier bronze">
+          <span class="tier-tag"><span class="swatch"></span>Bronze &mdash; Legacy Source</span>
+          <div>
+            <h3>Systems migrated from</h3>
+            <p class="desc">The legacy estates every migration project starts with &mdash; understood well enough to reverse-engineer and re-platform.</p>
+            <div class="chips">
+              <span class="chip">Informatica PowerCenter</span>
+              <span class="chip">Teradata SQL</span>
+              <span class="chip">BTEQ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier silver">
+          <span class="tier-tag"><span class="swatch"></span>Silver &mdash; Engineering &amp; Processing</span>
+          <div>
+            <h3>Core platforms &amp; languages</h3>
+            <p class="desc">Where the transformation happens &mdash; cloud compute, storage, and the languages that hold it together.</p>
+            <div class="chips">
+              <span class="chip">Microsoft Fabric</span>
+              <span class="chip">Azure Databricks</span>
+              <span class="chip">Azure Synapse</span>
+              <span class="chip">PySpark</span>
+              <span class="chip">Spark SQL</span>
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">ADLS Gen2</span>
+              <span class="chip">Delta Lake</span>
+              <span class="chip">Medallion Architecture</span>
+            </div>
+            <p class="desc" style="margin-top:22px;">Applied Databricks depth</p>
+            <div class="chips">
+              <span class="chip">Time Travel</span>
+              <span class="chip">Change Data Feed (CDF)</span>
+              <span class="chip">SCD Type 2</span>
+              <span class="chip">OPTIMIZE / Z-Order</span>
+              <span class="chip">VACUUM</span>
+              <span class="chip">Adaptive Query Execution</span>
+              <span class="chip">Spark UI Troubleshooting</span>
+              <span class="chip">Data Skew Handling</span>
+              <span class="chip">Auto Loader</span>
+              <span class="chip">Shuffle Partition Tuning</span>
+            </div>
+            <p class="desc" style="margin-top:22px;">Applied Fabric depth</p>
+            <div class="chips">
+              <span class="chip">Lakehouse vs. Warehouse</span>
+              <span class="chip">OneLake &amp; Shortcuts</span>
+              <span class="chip">Dataflows Gen2</span>
+              <span class="chip">Fabric Notebooks</span>
+              <span class="chip">Fabric Activator</span>
+              <span class="chip">Mirroring</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier gold">
+          <span class="tier-tag"><span class="swatch"></span>Gold &mdash; Delivery &amp; DevOps</span>
+          <div>
+            <h3>Shipping it to production</h3>
+            <p class="desc">The refined, business-ready layer &mdash; deployment strategy, CI/CD, and release engineering.</p>
+            <div class="chips">
+              <span class="chip">Azure DevOps</span>
+              <span class="chip">CI/CD Pipelines</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">Fabric Deployment Pipelines</span>
+              <span class="chip">Databricks Asset Bundles (DAB)</span>
+              <span class="chip">Synapse Pipelines (Orchestration)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Experience</span>
+        <h2 class="title">Bitwise Solutions Pvt. Ltd.</h2>
+      </div>
+
+      <div class="job-head reveal">
+        <div>
+          <div class="job-title">Data Engineer L2</div>
+          <div class="job-meta">Pune, Maharashtra &middot; Hybrid</div>
+        </div>
+        <div class="job-meta">July 2023 &mdash; Present</div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-head">
+          <span class="project-id">proj_01</span>
+          <h3>Microsoft Fabric &mdash; Data Engineering &amp; Deployment Strategy</h3>
+        </div>
+
+        <div class="bullet">
+          <span class="tag migration">Migration</span>
+          <div class="body"><b>ETL Migration &amp; Modernization</b> &mdash; migrated legacy Informatica ETL workflows into Microsoft Fabric, converting Informatica sessions into PySpark notebooks, Dataflows Gen2, and Python scripts. Improved scalability and maintainability by <strong class="mono">30%</strong>.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Workflow &amp; Performance Optimization</b> &mdash; re-engineered a near real-time workflow by converting Fabric pipelines into Spark jobs, cutting execution time by <strong class="mono">85%</strong> and improving SLA compliance.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag delivery">Delivery</span>
+          <div class="body"><b>Deployment Strategy &amp; Release Automation</b> &mdash; architected the Fabric deployment strategy from the ground up, implementing Fabric Deployment Pipelines with Git-integrated (Azure DevOps) Dev &rarr; Test &rarr; Prod promotion.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Fabric Engineering</b> &mdash; evaluated Lakehouse vs. Warehouse architecture per use case, using OneLake and Shortcuts for cross-workspace access; implemented Fabric Activator to trigger downstream pipelines on real-time file-arrival events; used Mirroring for near-real-time external database replication into OneLake.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag delivery">Delivery</span>
+          <div class="body"><b>Critical Delivery Under Pressure</b> &mdash; delivered a last-minute, client-requested GitHub integration within a single business day despite no prior GitHub experience, keeping the release on schedule.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag delivery">Impact</span>
+          <div class="body"><b>Recognition</b> &mdash; awarded the company Excellence Award for innovation, creativity, and delivery of high-impact data engineering solutions.</div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-head">
+          <span class="project-id">proj_02</span>
+          <h3>Azure Synapse (Orchestration) &amp; Azure Databricks (Data Processing)</h3>
+        </div>
+
+        <div class="bullet">
+          <span class="tag delivery">Delivery</span>
+          <div class="body"><b>Orchestration &amp; Release Automation</b> &mdash; automated orchestration and scheduling via Azure Synapse Pipelines integrated with Azure DevOps CI/CD; scripted incremental deployment for Synapse artifacts and standardized Databricks Asset Bundles (DAB) for notebook/job CI/CD across Dev/Test/Prod.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Pipeline Automation</b> &mdash; built Python-based automation for workflow execution, error handling, and recovery across Databricks and Synapse pipelines, cutting operational overhead by <strong class="mono">25%</strong>.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Data Quality &amp; Governance</b> &mdash; implemented data validation frameworks across Databricks pipelines, improving data accuracy and reliability by <strong class="mono">30%</strong>.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Performance Optimization</b> &mdash; optimized Databricks pipelines with PySpark, speeding up data processing by <strong class="mono">20%</strong>.</div>
+        </div>
+        <div class="bullet">
+          <span class="tag engineering">Engineering</span>
+          <div class="body"><b>Databricks Engineering</b> &mdash; designed Bronze/Silver/Gold Medallion layers on Delta Lake using Time Travel for rollback/auditing and CDF-driven SCD Type 2 updates. Diagnosed slow Spark jobs via Spark UI (stage bottlenecks, skew, shuffle volume), resolving skew via salting/repartitioning and tuning <strong class="mono">spark.sql.shuffle.partitions</strong>. Used Adaptive Query Execution for runtime join/partition optimization, OPTIMIZE/Z-Order for query acceleration, VACUUM for retention, and Auto Loader for schema-evolving incremental ingestion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Certifications</span>
+        <h2 class="title">Four credentials, one thesis: end-to-end Azure Lakehouse delivery.</h2>
+      </div>
+      <div class="certs-grid reveal">
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E7B94C" stroke-width="1.6"><path d="M12 2l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L6.6 18.4l1.3-6L3.3 8.2l6.1-.6L12 2z"/></svg>
+          <div><div class="name">Microsoft Certified: Fabric Data Engineer Associate</div><div class="issuer">Microsoft</div></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9DB4C7" stroke-width="1.6"><path d="M12 2l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L6.6 18.4l1.3-6L3.3 8.2l6.1-.6L12 2z"/></svg>
+          <div><div class="name">Microsoft Certified: DevOps Engineer Expert</div><div class="issuer">Microsoft</div></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C08552" stroke-width="1.6"><path d="M12 2l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L6.6 18.4l1.3-6L3.3 8.2l6.1-.6L12 2z"/></svg>
+          <div><div class="name">Databricks Certified Data Engineer Associate</div><div class="issuer">Databricks</div></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E7B94C" stroke-width="1.6"><path d="M12 2l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L6.6 18.4l1.3-6L3.3 8.2l6.1-.6L12 2z"/></svg>
+          <div><div class="name">Databricks Certified Data Engineer Professional</div><div class="issuer">Databricks</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education-recognition">
+    <div class="wrap">
+      <div class="split-two reveal">
+        <div class="panel">
+          <span class="kicker">Recognition</span>
+          <p class="award-line">&ldquo;Awarded the Excellence Award for Passion &amp; Innovation &mdash; for dedication beyond the usual expectation and innovation that resulted in technological improvement.&rdquo;</p>
+          <p class="section-sub">Bitwise Solutions Pvt. Ltd., internal Excellence Award nomination.</p>
+        </div>
+        <div class="panel">
+          <span class="kicker">Education</span>
+          <div class="edu-degree">B.Tech, Electronics &amp; Telecommunication Engineering</div>
+          <div class="edu-school">Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded</div>
+          <div class="edu-meta"><span>2019 &mdash; 2023</span><span class="cgpa">CGPA 9.16</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-cta">
+          <span class="kicker">Contact</span>
+          <h2>Let&rsquo;s talk data.</h2>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:rajesh.kulkarni2607@gmail.com">rajesh.kulkarni2607@gmail.com</a>
+          <a href="tel:+919307820454">+91 93078 20454</a>
+          <a href="https://www.linkedin.com/in/rajesh-kulkarni2607" id="linkedinBtn2" title="LinkedIn URL">LinkedIn &#8594;</a>
+          <span>Pune, Maharashtra, India</span>
+        </div>
+      </div>
+      <div class="fine-print">
+        <span>&copy; 2026 Rajesh Kulkarni</span>
+        <span>Built with vanilla HTML, CSS &amp; JS</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Mobile menu
+  var burger = document.getElementById('burgerBtn');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll-linked pipeline fill
+  var fill = document.getElementById('pipeline-fill');
+  function updatePipeline(){
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    fill.style.height = pct + '%';
+  }
+  window.addEventListener('scroll', updatePipeline, { passive:true });
+  updatePipeline();
+
+  // Reveal-on-scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold:.14 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Stat count-up
+  var stats = document.querySelectorAll('.stat .num');
+  function animateStat(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '%';
+    if (reduceMotion){ el.textContent = prefix + target + suffix; return; }
+    var start = null, duration = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var val = Math.round(target * eased);
+      el.textContent = prefix + val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window){
+    var statIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ animateStat(entry.target); statIo.unobserve(entry.target); }
+      });
+    }, { threshold:.5 });
+    stats.forEach(function(el){ statIo.observe(el); });
+  } else {
+    stats.forEach(animateStat);
+  }
+
+  // Terminal typewriter
+  var termLines = [
+    { t: '$ whoami', c: 'prompt' },
+    { t: 'rajesh.kulkarni &mdash; Data Engineer, Bitwise Solutions', c: 'val-silver' },
+    { t: '', c: '' },
+    { t: '$ cat focus.yaml', c: 'prompt' },
+    { t: 'role: Data Engineer (L2)', c: 'muted' },
+    { t: 'stack: [Microsoft Fabric, Azure Databricks, Azure Synapse]', c: 'muted' },
+    { t: 'specialty: Legacy ETL &rarr; Modern Lakehouse Migration', c: 'muted' },
+    { t: 'based_in: Pune, Maharashtra, India', c: 'muted' },
+    { t: '', c: '' },
+    { t: '$ ls certifications/', c: 'prompt' },
+    { t: 'fabric_data_engineer_associate.cert', c: 'val-silver' },
+    { t: 'devops_engineer_expert.cert', c: 'val-silver' },
+    { t: 'databricks_data_engineer_associate.cert', c: 'val-silver' },
+    { t: 'databricks_data_engineer_professional.cert', c: 'val-silver' }
+  ];
+  var termEl = document.getElementById('terminalText');
+
+  function renderStatic(){
+    var html = '';
+    termLines.forEach(function(line){
+      html += line.c ? '<span class="'+line.c+'">'+line.t+'</span>\n' : '\n';
+    });
+    termEl.innerHTML = html;
+  }
+
+  function typeTerminal(){
+    var lineIdx = 0, charIdx = 0;
+    var html = '';
+    function tick(){
+      if (lineIdx >= termLines.length){
+        termEl.innerHTML = html;
+        return;
+      }
+      var line = termLines[lineIdx];
+      if (charIdx === 0 && line.c) html += '<span class="'+line.c+'">';
+      if (charIdx <= line.t.length){
+        var partial = line.t.slice(0, charIdx);
+        var closing = line.c ? '</span>' : '';
+        termEl.innerHTML = html + partial + '<span class="caret"></span>' + closing;
+        charIdx++;
+        setTimeout(tick, line.c === 'prompt' ? 34 : 10);
+      } else {
+        html += line.t + (line.c ? '</span>' : '') + '\n';
+        lineIdx++; charIdx = 0;
+        setTimeout(tick, 90);
+      }
+    }
+    tick();
+  }
+
+  if (reduceMotion){ renderStatic(); }
+  else if ('IntersectionObserver' in window){
+    var termIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ typeTerminal(); termIo.unobserve(entry.target); }
+      });
+    }, { threshold:.3 });
+    termIo.observe(document.getElementById('terminalBlock'));
+  } else { typeTerminal(); }
+</script>
+</body>
+</html>
